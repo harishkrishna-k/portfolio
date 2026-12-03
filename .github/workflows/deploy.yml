@@ -1,10 +1,17 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Deploys the site to GitHub Pages (harishkrishna.in).
+#
+# The production site is built from `main` and served at the root.
+# A preview of the `dev` branch is built from `dev` with base path `/dev/`
+# and served at https://harishkrishna.in/dev/.
+#
+# Both sites are deployed together because GitHub Pages hosts a single site
+# per repository: each deployment replaces the whole site, so every run must
+# include the main build at the root and the dev build under /dev.
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["main"]
+    branches: ["main", "dev"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -22,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  # Single deploy job: build main at the root and dev under /dev
   deploy:
     environment:
       name: github-pages
@@ -31,22 +38,55 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so both main and dev can be checked out
+          fetch-depth: 0
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
-      - name: Install dependencies
-        run: npm install
-      - name: Build
+
+      # --- Production: main -> site root ---
+      - name: Check out main
+        run: git checkout main
+
+      - name: Install dependencies (main)
+        run: npm ci
+
+      - name: Build main site
         run: npm run build
+
+      - name: Keep main build
+        run: mv dist site
+
+      # --- Preview: dev -> /dev ---
+      - name: Check out dev
+        run: git checkout dev
+
+      - name: Install dependencies (dev)
+        run: npm ci
+
+      - name: Build dev site under /dev
+        run: npm run build -- --base=/dev/
+
+      - name: Add dev build under /dev
+        run: |
+          mkdir -p site/dev
+          cp -R dist/. site/dev/
+          # The custom domain only applies to the site root
+          rm -f site/dev/CNAME
+
+      # --- Deploy the combined site ---
       - name: Setup Pages
         uses: actions/configure-pages@v4
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: './dist'
+          path: './site'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
