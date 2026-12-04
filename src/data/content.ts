@@ -101,14 +101,19 @@ export const content = {
       links: [],
     },
     {
-      title: "MD-Convert",
+      title: "MarkItDown — LLM-Ready Document Converter",
       category: "Automation / Software",
       period: "",
       points: [
-        "Streamlit-based application that converts various document formats (PDF, Docx) into clean Markdown, optimized for LLM context injection and RAG pipeline ingestion.",
+        "Privacy-first, fully client-side converter that turns 11 document formats (PDF, DOCX, PPTX, XLSX, XLS, HTML, CSV, JSON, XML, EPUB, TXT) into clean, LLM-ready Markdown — files never leave the browser.",
+        "Runs a Python-based conversion engine compiled to WebAssembly in a background Web Worker, with batch conversion queues, live progress, and per-format lazy loading.",
+        "Raw Markdown and rendered previews, plus copy, .md download, and ZIP export for the whole queue.",
+        "Installable PWA with offline support and light/dark themes.",
+        "Built a build pipeline adapting Microsoft's open-source markitdown package for the browser — stripping native-only dependencies like onnxruntime and bundling pure-Python wheels as static assets.",
+        "Tech: HTML · CSS · JavaScript · Pyodide (WebAssembly) · Web Workers · Service Worker / PWA · Python build pipeline · GitHub Actions",
       ],
       links: [
-        { label: "Live App", url: "https://md-convert.streamlit.app/" },
+        { label: "Live App", url: "https://markitdown.harishkrishna.in" },
       ],
     },
   ],

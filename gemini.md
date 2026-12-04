@@ -151,9 +151,9 @@
 *   **Timeline:** March 2026[cite: 6]
 *   **Details:** End-to-end GenAI application: multi-step LLM pipeline with prompt engineering, structured output parsing, Google Drive integration, and automated scoring logic processing ~1,000 resumes autonomously at scale using n8n, Ollama, Python, JavaScript, and JSON schema prompting.[cite: 6]
 
-### 5. MD-Convert: LLM-Ready Document Converter
-*   **URL:** https://md-convert.streamlit.app/
-*   **Details:** Streamlit-based application that converts various document formats (PDF, Docx) into clean Markdown. Specifically optimized for feeding high-quality, structured text into LLMs and RAG (Retrieval-Augmented Generation) pipelines. Highlights skills in Python, Streamlit, and GenAI data pre-processing.
+### 5. MarkItDown: LLM-Ready Document Converter
+*   **URL:** https://markitdown.harishkrishna.in
+*   **Details:** Privacy-first, fully client-side web app that converts PDFs, Office documents, and other files (PDF, DOCX, PPTX, XLSX, XLS, HTML, CSV, JSON, XML, EPUB, TXT) into clean, LLM-ready Markdown. A Python-based conversion engine compiled to WebAssembly runs in a background Web Worker, so files never leave the browser. Supports batch queues, raw/rendered previews, copy/download/ZIP export, an installable offline-capable PWA, and light/dark themes. Built a pipeline adapting Microsoft's open-source markitdown package for the browser by stripping native-only dependencies (like onnxruntime) and bundling pure-Python wheels as static assets. Tech: HTML, CSS, JavaScript, Pyodide, Web Workers, Service Worker/PWA, Python build pipeline, GitHub Actions.
 
 ---
 
